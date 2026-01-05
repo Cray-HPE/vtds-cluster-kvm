@@ -1,7 +1,7 @@
 #
 # MIT License
 #
-# (C) Copyright 2025 Hewlett Packard Enterprise Development LP
+# (C) Copyright 2025-2026 Hewlett Packard Enterprise Development LP
 #
 # Permission is hereby granted, free of charge, to any person obtaining a
 # copy of this software and associated documentation files (the "Software"),
@@ -829,8 +829,7 @@ class NodeSSHConnectionSet(NodeSSHConnectionSetBase, NodeConnectionSet):
         for wait_args in wait_args_list:
             try:
                 wait_for_popen(*wait_args)
-            # pylint: disable=broad-exception-caught
-            except Exception as err:
+            except Exception as err:  # pylint: disable=broad-exception-caught
                 errors.append(str(err))
         if errors:
             raise ContextualError(
@@ -883,8 +882,7 @@ class NodeSSHConnectionSet(NodeSSHConnectionSetBase, NodeConnectionSet):
         for wait_args in wait_args_list:
             try:
                 wait_for_popen(*wait_args)
-            # pylint: disable=broad-exception-caught
-            except Exception as err:
+            except Exception as err:  # pylint: disable=broad-exception-caught
                 errors.append(str(err))
         if errors:
             raise ContextualError(
